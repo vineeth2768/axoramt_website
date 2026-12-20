@@ -1,0 +1,10 @@
+# Apache / cPanel hosting: serve index.html for every route so that
+# refreshing /products/ax-ce-001 (or any deep link) works.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
