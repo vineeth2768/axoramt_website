@@ -37,8 +37,14 @@ class NotFoundPage extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              const AppNetworkImage(photoId: ImageUrls.notFound, requestWidth: 2000),
-              ColoredBox(color: AppColors.steelDeep.withValues(alpha: 0.82)),
+              const RailInset(
+                child: AppNetworkImage(photoId: ImageUrls.notFound, requestWidth: 2000),
+              ),
+              RailInset(
+                child: ColoredBox(
+                  color: AppColors.steelDeep.withValues(alpha: 0.82),
+                ),
+              ),
               ContentContainer(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -53,13 +59,13 @@ class NotFoundPage extends StatelessWidget {
                           tablet: 140,
                           desktop: 180,
                         ),
-                        color: AppColors.copperBright,
+                        color: AppColors.copperLight,
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       title.toUpperCase(),
-                      style: AppText.display(size: 40, color: AppColors.white),
+                      style: AppText.display(size: 32, color: AppColors.white),
                     ),
                     const SizedBox(height: 16),
                     ConstrainedBox(

@@ -33,6 +33,7 @@ class ContactPage extends StatelessWidget {
         SectionHeader(
           eyebrow: 'Send an enquiry',
           title: 'How can we help?',
+          compact: true,
         ),
         SizedBox(height: 36),
         ContactForm(),
@@ -42,17 +43,14 @@ class ContactPage extends StatelessWidget {
     return PageScroll(
       children: [
         const PageBanner(
-          photoId: ImageUrls.heroContact,
-          eyebrow: 'Contact',
-          title: 'Let’s talk machinery',
-          subtitle: 'Quotations, product questions, service and spare parts – '
-              'our team is ready to help.',
-        ),
-        const Breadcrumbs(
-          items: [
+          breadcrumbs: [
             BreadcrumbItem('Home', RoutePaths.home),
             BreadcrumbItem('Contact'),
           ],
+          photoId: ImageUrls.heroContact,
+          title: 'Let’s talk machinery',
+          subtitle: 'Quotations, product questions, service and spare parts – '
+              'our team is ready to help.',
         ),
         SectionGap(gap * 0.75),
         ContentContainer(
@@ -71,7 +69,7 @@ class ContactPage extends StatelessWidget {
                 ),
         ),
         SectionGap(gap),
-        const MapPlaceholder(),
+        const RailInset(child: MapPlaceholder()),
       ],
     );
   }
@@ -91,12 +89,12 @@ class _ContactInfo extends StatelessWidget {
         children: [
           Text(
             'CONTACT INFORMATION',
-            style: AppText.eyebrow(color: AppColors.copperBright),
+            style: AppText.eyebrow(color: AppColors.copperLight),
           ),
           const SizedBox(height: 12),
           Text(
             AppConstants.companyName.toUpperCase(),
-            style: AppText.display(size: 30, color: AppColors.white, height: 1.1),
+            style: AppText.display(size: 24, color: AppColors.white, height: 1.2),
           ),
           const SizedBox(height: 28),
           _InfoLine(

@@ -36,11 +36,11 @@ class StatItem {
 class CompanyContent {
   CompanyContent._();
 
-  static const String heroHeadline = 'Machinery\nthat moves\nindustry';
+  static const String heroHeadline = 'Machinery that\nmoves industry';
   static const String heroDescription =
-      'AXORA Machinery Trading supplies construction, concrete, material '
-      'handling, industrial and power equipment – backed by technical '
-      'expertise, genuine spare parts and responsive after-sales support.';
+      'supplies bar bending, concrete and compaction machinery – backed by '
+      'technical expertise, genuine spare parts and responsive after-sales '
+      'support.';
 
   static const String aboutIntro =
       'AXORA Machinery Trading LLC is an industrial equipment trading company '
@@ -61,6 +61,12 @@ class CompanyContent {
       'advice and fast, professional support at every stage of the equipment '
       'life cycle.';
 
+  /// [mission] worded to follow "Our mission: " in running text.
+  static const String missionInline =
+      'to keep our customers working by supplying reliable machinery, honest '
+      'advice and fast, professional support at every stage of the equipment '
+      'life cycle.';
+
   static const String vision =
       'To be the most trusted machinery partner for construction and '
       'industry in the region – known for quality equipment, technical '
@@ -68,7 +74,7 @@ class CompanyContent {
 
   static const List<StatItem> stats = [
     StatItem('15+', 'Years of industry experience'),
-    StatItem('6', 'Product divisions'),
+    StatItem('3', 'Product divisions'),
     StatItem('500+', 'Machines delivered'),
     StatItem('24/7', 'Breakdown support line'),
   ];
@@ -129,7 +135,7 @@ class CompanyContent {
     Milestone(
       '2026',
       'AXORA today',
-      'Six product divisions serving construction and industry.',
+      'Three product divisions serving construction and industry.',
     ),
   ];
 

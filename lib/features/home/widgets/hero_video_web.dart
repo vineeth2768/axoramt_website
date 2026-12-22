@@ -43,6 +43,9 @@ class HeroVideo extends StatelessWidget {
       ..width = '100%'
       ..height = '100%'
       ..objectFit = 'cover'
+      // Copper duotone that matches the poster behind it.
+      ..filter = 'grayscale(1) contrast(0.75) brightness(1.1) sepia(1) '
+          'saturate(1.6) hue-rotate(-20deg)'
       ..pointerEvents = 'none'
       ..opacity = '0'
       ..transition = 'opacity 600ms ease';

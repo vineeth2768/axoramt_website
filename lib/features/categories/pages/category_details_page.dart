@@ -101,17 +101,13 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage> {
     return PageScroll(
       children: [
         PageBanner(
-          photoId: category.imageId,
-          eyebrow: 'Product division',
-          title: category.name,
-          subtitle: category.tagline,
-        ),
-        Breadcrumbs(
-          items: [
+          breadcrumbs: [
             const BreadcrumbItem('Home', RoutePaths.home),
             const BreadcrumbItem('Products', RoutePaths.products),
             BreadcrumbItem(category.name),
           ],
+          title: category.name,
+          subtitle: category.tagline,
         ),
         SectionGap(gap * 0.6),
         ContentContainer(
@@ -162,7 +158,7 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage> {
                   title: 'Other categories',
                 ),
                 const SizedBox(height: 40),
-                _OtherCategories(categories: others, products: products),
+                CategoryTileGrid(categories: others),
               ],
             ),
           ),
@@ -183,7 +179,7 @@ class _Intro extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Text(
       category.description,
-      style: AppText.body(size: 19, color: AppColors.text, height: 1.6),
+      style: AppText.lead(context),
     );
     final aside = Container(
       padding: const EdgeInsets.all(28),
@@ -193,7 +189,7 @@ class _Intro extends StatelessWidget {
         children: [
           Text(
             '$productCount',
-            style: AppText.display(size: 56, color: AppColors.copperBright),
+            style: AppText.display(size: 56, color: AppColors.copperLight),
           ),
           Text(
             (productCount == 1 ? 'Model available' : 'Models available')
@@ -223,42 +219,6 @@ class _Intro extends StatelessWidget {
         const SizedBox(width: 64),
         Expanded(flex: 4, child: aside),
       ],
-    );
-  }
-}
-
-class _OtherCategories extends StatelessWidget {
-  const _OtherCategories({required this.categories, required this.products});
-
-  final List<ProductCategory> categories;
-  final ProductProvider products;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        final columns = width >= 1000 ? 3 : (width >= 600 ? 2 : 1);
-        const gap = 4.0;
-        final itemWidth =
-            ((width - gap * (columns - 1)) / columns).floorToDouble();
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (final c in categories)
-              SizedBox(
-                width: itemWidth,
-                child: CategoryTile(
-                  category: c,
-                  height: 300,
-                  showDescription: false,
-                  productCount: products.productsByCategory(c.id).length,
-                ),
-              ),
-          ],
-        );
-      },
     );
   }
 }

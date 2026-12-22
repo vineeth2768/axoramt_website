@@ -26,24 +26,21 @@ class AboutPage extends StatelessWidget {
     return PageScroll(
       children: [
         const PageBanner(
-          photoId: ImageUrls.heroAbout,
-          eyebrow: 'About us',
-          title: 'Together we keep industry moving',
-          subtitle: 'Machinery, expertise and support for construction and '
-              'industrial customers.',
-        ),
-        const Breadcrumbs(
-          items: [
+          breadcrumbs: [
             BreadcrumbItem('Home', RoutePaths.home),
             BreadcrumbItem('About Us'),
           ],
+          photoId: ImageUrls.heroAbout,
+          title: 'Together we keep industry moving',
+          subtitle: 'Machinery, expertise and support for construction and '
+              'industrial customers.',
         ),
         SectionGap(gap),
         const ContentContainer(child: _Introduction()),
         SectionGap(gap * 0.6),
         const ContentContainer(child: StatsRow()),
         SectionGap(gap),
-        const _MissionVisionBand(),
+        const RailInset(child: _MissionVisionBand()),
         SectionGap(gap),
         const ContentContainer(
           child: Column(
@@ -79,7 +76,8 @@ class AboutPage extends StatelessWidget {
         SectionGap(gap),
         const ContentContainer(child: _Strengths()),
         SectionGap(gap),
-        const _Gallery(),
+        const WhyChooseUsSection(),
+        const RailInset(child: _Gallery()),
         const EnquiryCtaSection(),
       ],
     );
@@ -98,6 +96,7 @@ class _Introduction extends StatelessWidget {
         const SectionHeader(
           eyebrow: 'Who we are',
           title: 'Industrial equipment, expertly supplied',
+          compact: true,
         ),
         const SizedBox(height: 24),
         Text(
@@ -190,14 +189,14 @@ class _BigStatement extends StatelessWidget {
             style: AppText.display(
               size: Responsive.value<double>(
                 context,
-                mobile: 28,
-                tablet: 32,
-                desktop: 38,
+                mobile: 22,
+                tablet: 24,
+                desktop: 28,
               ),
               color: AppColors.white,
               weight: FontWeight.w600,
-              height: 1.2,
-              letterSpacing: 0.2,
+              height: 1.4,
+              letterSpacing: 0,
             ),
           ),
         ],
@@ -226,6 +225,7 @@ class _Strengths extends StatelessWidget {
         SectionHeader(
           eyebrow: 'Company strengths',
           title: 'Ready when you are',
+          compact: true,
           subtitle: 'Stock, people and logistics working together so your '
               'equipment arrives on time and keeps working.',
         ),

@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/content_container.dart';
 import '../../core/widgets/hover_builder.dart';
 
 class BreadcrumbItem {
@@ -23,35 +22,25 @@ class Breadcrumbs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        border: Border(bottom: BorderSide(color: AppColors.border)),
-      ),
-      child: ContentContainer(
-        verticalPadding: 16,
-        child: Semantics(
+    return Semantics(
           label: 'Breadcrumb',
-          child: Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            runSpacing: 4,
-            children: [
-              for (var i = 0; i < items.length; i++) ...[
-                if (i > 0)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
-                    child: Icon(
-                      Icons.chevron_right,
-                      size: 16,
-                      color: AppColors.silver,
-                    ),
-                  ),
-                _Crumb(item: items[i], isLast: i == items.length - 1),
-              ],
-            ],
-          ),
-        ),
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        runSpacing: 4,
+        children: [
+          for (var i = 0; i < items.length; i++) ...[
+            if (i > 0)
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8),
+                child: Icon(
+                  Icons.chevron_right,
+                  size: 16,
+                  color: AppColors.steel,
+                ),
+              ),
+            _Crumb(item: items[i], isLast: i == items.length - 1),
+          ],
+        ],
       ),
     );
   }
@@ -69,7 +58,7 @@ class _Crumb extends StatelessWidget {
     if (isLast || path == null) {
       return Text(
         item.label.toUpperCase(),
-        style: AppText.label(size: 13.5, color: AppColors.text),
+        style: AppText.label(size: 13, color: AppColors.steel, weight: FontWeight.w500),
       );
     }
     return Semantics(
@@ -80,8 +69,9 @@ class _Crumb extends StatelessWidget {
           child: Text(
             item.label.toUpperCase(),
             style: AppText.label(
-              size: 13.5,
-              color: hovered ? AppColors.copper : AppColors.textMuted,
+              size: 13,
+              weight: FontWeight.w400,
+              color: hovered ? AppColors.copper : AppColors.steel,
             ),
           ),
         ),

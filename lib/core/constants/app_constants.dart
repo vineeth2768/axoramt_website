@@ -41,6 +41,4 @@ class AppConstants {
   static const String heroVideoMobileAsset = 'assets/videos/hero_mobile.mp4';
   static const String heroPosterAsset = 'assets/images/hero_poster.jpg';
   static const String aboutPreviewAsset = 'assets/images/about_preview.jpg';
-  static const String enquiryBackgroundAsset =
-      'assets/images/enquiry_background.jpg';
 }

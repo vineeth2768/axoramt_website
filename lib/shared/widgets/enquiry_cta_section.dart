@@ -4,20 +4,20 @@ import 'package:go_router/go_router.dart';
 import '../../core/routes/route_names.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/constants/app_constants.dart';
 import '../../core/utils/responsive.dart';
-import '../../core/widgets/app_network_image.dart';
+import '../../core/widgets/arrow_link.dart';
 import '../../core/widgets/content_container.dart';
 import '../../core/widgets/whatsapp_enquiry_button.dart';
 
-/// Strong closing call-to-action band, reused across pages.
+/// Copper support band, reused across pages.
 class EnquiryCtaSection extends StatelessWidget {
   const EnquiryCtaSection({
     super.key,
-    this.title = 'Need the right machine for your next project?',
+    this.title = 'Service and support',
     this.message =
         'Tell us what you are building. Our team will recommend the right '
-            'equipment and send a quotation – usually the same day.',
+            'equipment, send a quotation and support you with maintenance and '
+            'spare parts for as long as you run it.',
   });
 
   final String title;
@@ -25,74 +25,82 @@ class EnquiryCtaSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = Responsive.isMobile(context);
-    final titleSize =
-        Responsive.value<double>(context, mobile: 38, tablet: 52, desktop: 64);
+    final isDesktop = Responsive.isDesktop(context);
+    final headline = Responsive.headline(context);
 
-    return Stack(
+    final heading = ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 780),
+      child: Text(
+        title.toUpperCase(),
+        style: AppText.display(
+          size: title.length > 30 ? headline * 0.7 : headline,
+          color: AppColors.white,
+        ),
+      ),
+    );
+    final link = ArrowLink(
+      label: 'Need help?',
+      color: AppColors.white,
+      onTap: () => context.goNamed(RouteNames.contact),
+    );
+    final copy = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Positioned.fill(
-          child: AppNetworkImage(
-            photoId: AppConstants.enquiryBackgroundAsset,
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 640),
+          child: Text(
+            message,
+            style: AppText.lead(context, color: AppColors.white),
           ),
         ),
-        Positioned.fill(
-          child: ColoredBox(
-            color: AppColors.steelDeep.withValues(alpha: 0.86),
-          ),
-        ),
-        ContentContainer(
-          verticalPadding:
-              Responsive.value<double>(context, mobile: 72, tablet: 96, desktop: 120),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'CUSTOMER ENQUIRY',
-                style: AppText.eyebrow(color: AppColors.copperBright),
-              ),
-              const SizedBox(height: 16),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 820),
-                child: Text(
-                  title.toUpperCase(),
-                  style: AppText.display(size: titleSize, color: AppColors.white),
-                ),
-              ),
-              const SizedBox(height: 20),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 620),
-                child: Text(
-                  message,
-                  style: AppText.body(size: 17, color: AppColors.textOnDark),
-                ),
-              ),
-              const SizedBox(height: 36),
-              Wrap(
-                spacing: 16,
-                runSpacing: 12,
-                children: [
-                  SizedBox(
-                    width: isMobile ? double.infinity : null,
-                    child: const WhatsAppEnquiryButton(label: 'Chat on WhatsApp'),
-                  ),
-                  SizedBox(
-                    width: isMobile ? double.infinity : null,
-                    child: OutlinedButton(
-                      onPressed: () => context.goNamed(RouteNames.contact),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.white,
-                        side: const BorderSide(color: AppColors.white, width: 1.5),
-                      ),
-                      child: const Text('SEND AN ENQUIRY'),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+        const SizedBox(height: 28),
+        const WhatsAppEnquiryButton(
+          label: 'Chat on WhatsApp',
+          style: WhatsAppButtonStyle.dark,
         ),
       ],
+    );
+
+    return ColoredBox(
+      color: AppColors.copper,
+      child: ContentContainer(
+        verticalPadding: Responsive.sectionSpacing(context),
+        child: isDesktop
+            ? Column(
+                children: [
+                  Row(
+                    children: [
+                      const Spacer(flex: 3),
+                      Expanded(flex: 7, child: heading),
+                    ],
+                  ),
+                  const SizedBox(height: 44),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 3,
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: link,
+                        ),
+                      ),
+                      Expanded(flex: 7, child: copy),
+                    ],
+                  ),
+                ],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  heading,
+                  const SizedBox(height: 28),
+                  copy,
+                  const SizedBox(height: 28),
+                  link,
+                ],
+              ),
+      ),
     );
   }
 }

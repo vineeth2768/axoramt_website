@@ -10,7 +10,6 @@ class ImageUrls {
       '$_base$photoId?auto=format&fit=crop&w=$width&q=75';
 
   // Page banners and editorial images.
-  static const String heroProducts = 'assets/images/hero_products.jpg';
   static const String heroAbout = 'assets/images/hero_about.jpg';
   static const String aboutSite = 'assets/images/about_site.jpg';
   static const String aboutWorkshop = 'assets/images/about_workshop.jpg';
@@ -18,4 +17,21 @@ class ImageUrls {
   static const String servicesParts = 'assets/images/services_parts.jpg';
   static const String heroContact = 'assets/images/hero_contact.jpg';
   static const String notFound = 'assets/images/not_found.jpg';
+
+  /// On-site photo for a product division card.
+  static String? division(String categoryId) => switch (categoryId) {
+        'bar-bending-machinery' => aboutSite,
+        'concrete-machinery' => 'assets/images/gallery_2.jpg',
+        'compaction-equipment' => 'assets/images/enquiry_background.jpg',
+        _ => null,
+      };
+
+  /// One photo per entry of `CompanyContent.services`, in the same order.
+  static const List<String> servicePhotos = [
+    'assets/images/gallery_3.jpg',
+    heroServices,
+    aboutWorkshop,
+    servicesParts,
+    heroAbout,
+  ];
 }

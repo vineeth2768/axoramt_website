@@ -19,6 +19,7 @@ import '../../../shared/layouts/page_scroll.dart';
 import '../../../shared/widgets/breadcrumbs.dart';
 import '../../../shared/widgets/enquiry_cta_section.dart';
 import '../../../shared/widgets/not_found_page.dart';
+import '../../../shared/widgets/page_banner.dart';
 import '../widgets/product_grid.dart';
 import '../widgets/spec_table.dart';
 
@@ -63,8 +64,9 @@ class ProductDetailsPage extends StatelessWidget {
 
     return PageScroll(
       children: [
-        Breadcrumbs(
-          items: [
+        PageBanner(
+          title: product.name,
+          breadcrumbs: [
             const BreadcrumbItem('Home', RoutePaths.home),
             const BreadcrumbItem('Products', RoutePaths.products),
             if (categoryName.isNotEmpty)
@@ -75,7 +77,7 @@ class ProductDetailsPage extends StatelessWidget {
             BreadcrumbItem(product.name),
           ],
         ),
-        SectionGap(gap * 0.5),
+        SectionGap(gap),
         ContentContainer(
           child: _ProductOverview(product: product, categoryName: categoryName),
         ),
@@ -157,18 +159,6 @@ class _ProductOverview extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 14),
-        Text(
-          product.name.toUpperCase(),
-          style: AppText.display(
-            size: Responsive.value<double>(
-              context,
-              mobile: 40,
-              tablet: 52,
-              desktop: 60,
-            ),
-          ),
-        ),
-        const SizedBox(height: 18),
         Wrap(
           spacing: 24,
           runSpacing: 10,
@@ -295,7 +285,7 @@ class _BlockTitle extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(text.toUpperCase(), style: AppText.display(size: 30)),
+          Text(text.toUpperCase(), style: AppText.display(size: 24)),
           const SizedBox(height: 10),
           Container(width: 36, height: 2, color: AppColors.copper),
         ],

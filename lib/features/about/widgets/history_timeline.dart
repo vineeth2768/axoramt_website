@@ -67,12 +67,12 @@ class _Milestone extends StatelessWidget {
       children: [
         Text(
           milestone.year,
-          style: AppText.display(size: 40, color: AppColors.copper),
+          style: AppText.display(size: 34, color: AppColors.copper),
         ),
         const SizedBox(height: 6),
         Text(
           milestone.title.toUpperCase(),
-          style: AppText.label(size: 18, letterSpacing: 1),
+          style: AppText.label(size: 16, weight: FontWeight.w700),
         ),
         const SizedBox(height: 8),
         Text(milestone.description, style: AppText.body(size: 15)),

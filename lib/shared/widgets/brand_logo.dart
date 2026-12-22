@@ -53,7 +53,7 @@ class BrandLogoOnDark extends StatelessWidget {
             height: markHeight,
             excludeFromSemantics: true,
           ),
-          const SizedBox(width: 14),
+          SizedBox(width: markHeight * 0.2),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -61,10 +61,10 @@ class BrandLogoOnDark extends StatelessWidget {
               Text(
                 AppConstants.brandShort,
                 style: AppText.display(
-                  size: markHeight * 0.62,
+                  size: markHeight * 0.52,
                   color: AppColors.white,
                   weight: FontWeight.w800,
-                  letterSpacing: 3,
+                  letterSpacing: 1,
                   height: 1,
                 ),
               ),
@@ -72,10 +72,10 @@ class BrandLogoOnDark extends StatelessWidget {
               Text(
                 AppConstants.tagline.toUpperCase(),
                 style: AppText.label(
-                  size: markHeight * 0.2,
-                  color: AppColors.copperBright,
+                  size: markHeight * 0.19,
+                  color: AppColors.copperLight,
                   weight: FontWeight.w700,
-                  letterSpacing: 1.6,
+                  letterSpacing: 0,
                 ),
               ),
             ],

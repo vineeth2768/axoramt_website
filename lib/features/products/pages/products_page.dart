@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/routes/route_names.dart';
-import '../../../core/utils/image_urls.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/content_container.dart';
 import '../../../core/widgets/state_views.dart';
@@ -25,18 +24,14 @@ class ProductsPage extends StatelessWidget {
     return PageScroll(
       children: [
         const PageBanner(
-          photoId: ImageUrls.heroProducts,
-          eyebrow: 'Product catalogue',
-          title: 'Our products',
-          subtitle:
-              'Construction, concrete, material handling, industrial, power and '
-              'safety equipment – search the range or browse by category.',
-        ),
-        const Breadcrumbs(
-          items: [
+          breadcrumbs: [
             BreadcrumbItem('Home', RoutePaths.home),
             BreadcrumbItem('Products'),
           ],
+          title: 'Our products',
+          subtitle:
+              'ZENTOR bar bending, concrete and compaction machinery – search '
+              'the range or browse by category.',
         ),
         SectionGap(gap * 0.5),
         const ContentContainer(child: _Catalogue()),

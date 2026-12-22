@@ -89,13 +89,13 @@ class _InfoTile extends StatelessWidget {
             Icon(
               item.icon,
               size: 34,
-              color: onDark ? AppColors.copperBright : AppColors.copper,
+              color: onDark ? AppColors.copperLight : AppColors.copper,
             ),
             const SizedBox(height: 18),
             Text(
               item.title.toUpperCase(),
               style: AppText.display(
-                size: 24,
+                size: 21,
                 height: 1.1,
                 color: onDark ? AppColors.white : AppColors.text,
               ),
@@ -105,7 +105,7 @@ class _InfoTile extends StatelessWidget {
               item.description,
               style: AppText.body(
                 size: 15.5,
-                color: onDark ? AppColors.textOnDarkMuted : AppColors.textMuted,
+                color: onDark ? AppColors.textOnDark : AppColors.textMuted,
               ),
             ),
           ],

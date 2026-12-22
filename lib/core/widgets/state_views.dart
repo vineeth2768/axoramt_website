@@ -57,7 +57,7 @@ class MessageView extends StatelessWidget {
               Text(
                 title.toUpperCase(),
                 textAlign: TextAlign.center,
-                style: AppText.display(size: 28, height: 1.1),
+                style: AppText.display(size: 24, height: 1.1),
               ),
               const SizedBox(height: 10),
               Text(

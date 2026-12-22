@@ -8,7 +8,7 @@ import '../../../core/widgets/section_header.dart';
 import '../../../data/demo_data/company_content.dart';
 import '../../../shared/widgets/info_item_grid.dart';
 
-/// Dark band: key figures + four reasons to choose AXORA.
+/// Dark band with four reasons to choose AXORA.
 class WhyChooseUsSection extends StatelessWidget {
   const WhyChooseUsSection({super.key});
 
@@ -30,8 +30,6 @@ class WhyChooseUsSection extends StatelessWidget {
                   'operation.',
               onDark: true,
             ),
-            SizedBox(height: 56),
-            StatsRow(),
             SizedBox(height: 56),
             InfoItemGrid(items: CompanyContent.whyChooseUs, onDark: true),
           ],
@@ -59,7 +57,7 @@ class StatsRow extends StatelessWidget {
             for (final s in stats)
               Container(
                 width: itemWidth,
-                constraints: const BoxConstraints(minHeight: 150),
+                constraints: const BoxConstraints(minHeight: 180),
                 color: AppColors.steel,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 24,
@@ -71,8 +69,8 @@ class StatsRow extends StatelessWidget {
                     Text(
                       s.value,
                       style: AppText.display(
-                        size: Responsive.isMobile(context) ? 44 : 60,
-                        color: AppColors.copperBright,
+                        size: Responsive.isMobile(context) ? 36 : 52,
+                        color: AppColors.copperLight,
                       ),
                     ),
                     const SizedBox(height: 8),

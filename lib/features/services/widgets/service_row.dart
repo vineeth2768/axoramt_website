@@ -18,7 +18,7 @@ class ServiceRow extends StatelessWidget {
     final isMobile = Responsive.isMobile(context);
     final number = Text(
       (index + 1).toString().padLeft(2, '0'),
-      style: AppText.display(size: isMobile ? 36 : 48, color: AppColors.copper),
+      style: AppText.display(size: isMobile ? 32 : 44, color: AppColors.copper),
     );
     final title = Row(
       children: [
@@ -27,7 +27,7 @@ class ServiceRow extends StatelessWidget {
         Flexible(
           child: Text(
             item.title.toUpperCase(),
-            style: AppText.display(size: isMobile ? 28 : 34, height: 1.05),
+            style: AppText.display(size: isMobile ? 22 : 26, height: 1.05),
           ),
         ),
       ],

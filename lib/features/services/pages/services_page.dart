@@ -25,17 +25,14 @@ class ServicesPage extends StatelessWidget {
     return PageScroll(
       children: [
         const PageBanner(
-          photoId: ImageUrls.heroServices,
-          eyebrow: 'Our services',
-          title: 'Support for the full machine life cycle',
-          subtitle: 'Consultation, maintenance, technical assistance, spare '
-              'parts and customer support – all from one team.',
-        ),
-        const Breadcrumbs(
-          items: [
+          breadcrumbs: [
             BreadcrumbItem('Home', RoutePaths.home),
             BreadcrumbItem('Our Services'),
           ],
+          photoId: ImageUrls.heroServices,
+          title: 'Support for the full machine life cycle',
+          subtitle: 'Consultation, maintenance, technical assistance, spare '
+              'parts and customer support – all from one team.',
         ),
         SectionGap(gap),
         ContentContainer(
@@ -57,7 +54,7 @@ class ServicesPage extends StatelessWidget {
           ),
         ),
         SectionGap(gap),
-        const _SparePartsBand(),
+        const RailInset(child: _SparePartsBand()),
         SectionGap(gap),
         const ContentContainer(child: _ProcessSteps()),
         SectionGap(gap),
@@ -78,7 +75,7 @@ class _SparePartsBand extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDesktop = Responsive.isDesktop(context);
     final pad =
-        Responsive.value<double>(context, mobile: 32, tablet: 56, desktop: 88);
+        Responsive.value<double>(context, mobile: 32, tablet: 56, desktop: 72);
     final text = Padding(
       padding: EdgeInsets.all(pad),
       child: Column(
@@ -87,7 +84,7 @@ class _SparePartsBand extends StatelessWidget {
         children: [
           Text(
             'GENUINE SPARE PARTS',
-            style: AppText.eyebrow(color: AppColors.copperBright),
+            style: AppText.eyebrow(color: AppColors.copperLight),
           ),
           const SizedBox(height: 16),
           Text(
@@ -95,9 +92,9 @@ class _SparePartsBand extends StatelessWidget {
             style: AppText.display(
               size: Responsive.value<double>(
                 context,
-                mobile: 38,
-                tablet: 48,
-                desktop: 56,
+                mobile: 32,
+                tablet: 40,
+                desktop: 44,
               ),
               color: AppColors.white,
             ),
@@ -185,7 +182,7 @@ class _ProcessSteps extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 _steps[i].$1.toUpperCase(),
-                style: AppText.display(size: 30),
+                style: AppText.display(size: 24),
               ),
               const SizedBox(height: 10),
               Text(_steps[i].$2, style: AppText.body(size: 15.5)),

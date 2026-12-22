@@ -7,6 +7,13 @@ class NavItem {
   final String routeName;
   final String path;
 
+  /// Compact label for the header ("About Us" → "About").
+  String get shortLabel => switch (path) {
+        RoutePaths.about => 'About',
+        RoutePaths.services => 'Services',
+        _ => label,
+      };
+
   /// Whether [currentPath] belongs to this section.
   bool isActive(String currentPath) {
     if (path == RoutePaths.home) return currentPath == RoutePaths.home;

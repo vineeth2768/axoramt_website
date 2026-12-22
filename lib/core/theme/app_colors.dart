@@ -17,6 +17,9 @@ class AppColors {
   static const Color copperDark = Color(0xFF8C4E23);
   static const Color copperBright = Color(0xFFC47A3D);
 
+  /// Copper tint readable on steel.
+  static const Color copperLight = Color(0xFFE9A56D);
+
   // Accent – brushed silver.
   static const Color silver = Color(0xFFB9BBBD);
 
@@ -25,6 +28,10 @@ class AppColors {
   static const Color surface = Color(0xFFF4F5F6);
   static const Color surfaceAlt = Color(0xFFEDEEF0);
   static const Color border = Color(0xFFE1E3E6);
+
+  /// Hairlines of the page grid (header, rail, menu columns).
+  static const Color line = Color(0xFFD5D7DA);
+  static const Color railLine = Color(0x59A0A5AC);
   static const Color text = Color(0xFF1F242B);
   static const Color textMuted = Color(0xFF5E6570);
   static const Color textOnDark = Color(0xFFE9EBEE);

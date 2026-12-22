@@ -1,8 +1,8 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_constants.dart';
-import '../../../core/routes/route_names.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/responsive.dart';
@@ -11,151 +11,114 @@ import '../../../core/widgets/content_container.dart';
 import '../../../data/demo_data/company_content.dart';
 import 'hero_video.dart';
 
+/// Copper-toned video to the right of the rail, with an oversized headline
+/// hanging over its bottom edge, followed by a short introduction.
 class HeroSection extends StatelessWidget {
   const HeroSection({super.key});
+
+  /// Maps black to copper and white to white, like the video's CSS filter.
+  static const _duotone = ColorFilter.matrix(<double>[
+    0.121, 0.407, 0.041, 0, 110, //
+    0.171, 0.575, 0.058, 0, 50, //
+    0.196, 0.659, 0.066, 0, 20, //
+    0, 0, 0, 1, 0,
+  ]);
 
   @override
   Widget build(BuildContext context) {
     final screen = MediaQuery.sizeOf(context);
     final isMobile = Responsive.isMobile(context);
-    final height = (screen.height - 88).clamp(isMobile ? 600.0 : 620.0, 900.0);
-    final headlineSize =
-        Responsive.value<double>(context, mobile: 44, tablet: 64, desktop: 80);
+    final left = Responsive.contentLeft(context);
+    final available = screen.width - left - Responsive.gutter(context);
+    // The longest line measures about 9.6 em.
+    final titleSize = math.min(100.0, available / 9.6);
+    final mediaHeight = isMobile
+        ? 260.0
+        : (screen.height - Responsive.headerHeight - 190).clamp(380.0, 820.0);
 
-    return SizedBox(
-      height: height,
-      width: double.infinity,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          const AppNetworkImage(
-            photoId: AppConstants.heroPosterAsset,
-            semanticLabel: 'Tower cranes working on a construction site',
-          ),
-          // The poster above stays visible until the video starts, and for
-          // visitors who ask their system for reduced motion.
-          if (!MediaQuery.disableAnimationsOf(context))
-            HeroVideo(
-              asset: isMobile
-                  ? AppConstants.heroVideoMobileAsset
-                  : AppConstants.heroVideoAsset,
-            ),
-          // Professional overlay: dark on the text side, lighter on the image.
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: isMobile ? Alignment.bottomCenter : Alignment.centerLeft,
-                end: isMobile ? Alignment.topCenter : Alignment.centerRight,
-                colors: [
-                  AppColors.steelDeep.withValues(alpha: 0.92),
-                  AppColors.steelDeep.withValues(alpha: 0.62),
-                  AppColors.steelDeep.withValues(alpha: 0.18),
-                ],
-                stops: const [0, 0.5, 1],
-              ),
-            ),
-          ),
-          ContentContainer(
-            child: _FadeIn(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(width: 40, height: 2, color: AppColors.copperBright),
-                      const SizedBox(width: 14),
-                      Flexible(
-                        child: Text(
-                          AppConstants.companyName.toUpperCase(),
-                          style: AppText.eyebrow(
-                            color: AppColors.copperBright,
-                            size: isMobile ? 13 : 15,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
-                    CompanyContent.heroHeadline.toUpperCase(),
-                    style: AppText.display(
-                      size: headlineSize,
-                      color: AppColors.white,
-                      weight: FontWeight.w800,
-                      height: 0.9,
-                    ),
-                  ),
-                  const SizedBox(height: 28),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 560),
-                    child: Text(
-                      CompanyContent.heroDescription,
-                      style: AppText.body(
-                        size: isMobile ? 16 : 18,
-                        color: AppColors.textOnDark,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: mediaHeight + titleSize * 0.65,
+          child: Stack(
+            children: [
+              Positioned(
+                left: Responsive.rail(context),
+                right: 0,
+                top: 0,
+                height: mediaHeight,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    const ColorFiltered(
+                      colorFilter: _duotone,
+                      child: AppNetworkImage(
+                        photoId: AppConstants.heroPosterAsset,
+                        semanticLabel:
+                            'Tower cranes working on a construction site',
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 40),
-                  Wrap(
-                    spacing: 16,
-                    runSpacing: 12,
-                    children: [
-                      ElevatedButton(
-                        onPressed: () => context.goNamed(RouteNames.products),
-                        child: const Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text('EXPLORE PRODUCTS'),
-                            SizedBox(width: 10),
-                            Icon(Icons.arrow_forward, size: 18),
+                    // The poster above stays visible until the video starts,
+                    // and for visitors who prefer reduced motion.
+                    if (!MediaQuery.disableAnimationsOf(context))
+                      HeroVideo(
+                        asset: isMobile
+                            ? AppConstants.heroVideoMobileAsset
+                            : AppConstants.heroVideoAsset,
+                      ),
+                    // Lifts the headline off the busy lower-left corner.
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.bottomLeft,
+                          end: const Alignment(0.5, -0.6),
+                          colors: [
+                            AppColors.white.withValues(alpha: 0.82),
+                            AppColors.white.withValues(alpha: 0),
                           ],
                         ),
                       ),
-                      OutlinedButton(
-                        onPressed: () => context.goNamed(RouteNames.contact),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.white,
-                          side: const BorderSide(
-                            color: AppColors.white,
-                            width: 1.5,
-                          ),
-                        ),
-                        child: const Text('CONTACT US'),
-                      ),
-                    ],
-                  ),
-                ],
+                    ),
+                  ],
+                ),
               ),
-            ),
+              Positioned(
+                left: left,
+                bottom: 0,
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    CompanyContent.heroHeadline.toUpperCase(),
+                    style: AppText.display(size: titleSize, height: 1.2),
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-    );
-  }
-}
-
-/// One-time entrance animation (fade + rise).
-class _FadeIn extends StatelessWidget {
-  const _FadeIn({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 900),
-      curve: Curves.easeOutCubic,
-      child: child,
-      builder: (context, t, child) => Opacity(
-        opacity: t,
-        child: Transform.translate(
-          offset: Offset(0, 24 * (1 - t)),
-          child: child,
         ),
-      ),
+        SizedBox(height: isMobile ? 32 : 90),
+        ContentContainer(
+          indented: true,
+          child: Text.rich(
+            const TextSpan(
+              children: [
+                TextSpan(
+                  text: AppConstants.companyName,
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+                TextSpan(text: ' ${CompanyContent.heroDescription}\n'),
+                TextSpan(
+                  text: 'Our mission: ',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+                TextSpan(text: CompanyContent.missionInline),
+              ],
+            ),
+            style: AppText.lead(context),
+          ),
+        ),
+      ],
     );
   }
 }

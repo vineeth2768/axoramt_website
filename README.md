@@ -18,7 +18,7 @@ navigation). The layout, wording and code are original.
 | WhatsApp | Icon on **every** product card, plus CTAs on product pages, the nav bar, a floating button and the contact page. Product enquiries carry the product name automatically |
 | Navigation | GoRouter named routes, deep links, browser back/forward, clean URLs (no `#`), refresh-safe pages, 404 page, breadcrumbs |
 | State | `ProductProvider`, `CategoryProvider`, `ContactProvider` (ChangeNotifier), using `Consumer`/`watch`, `Selector` and `select` |
-| Responsive | Desktop full nav and 3–4 column grid · tablet compact nav and 2–3 columns · mobile hamburger drawer and 1–2 columns |
+| Responsive | Left-rail layout and 3–4 column grid on desktop · 2–3 columns on tablet · 1–2 on mobile · drop-down menu at every size |
 | UX states | Loading, error (with retry), empty results, product or category not found |
 
 ---
@@ -36,8 +36,8 @@ navigation). The layout, wording and code are original.
 The copper is slightly darkened from the logo so that white button text meets
 4.8:1 contrast.
 
-* **Type:** *Barlow Condensed* for headlines (bold, uppercase, matches the
-  squared logo lettering) and *Barlow* for body text, via `google_fonts`.
+* **Type:** *Inter* throughout – oversized bold uppercase headlines, medium
+  weight body text, via `google_fonts`.
 * **Shapes:** square buttons, cards and inputs with no large rounded corners.
   Thin borders, hover lift and image zoom.
 * All theme code lives in `lib/core/theme/` (`app_colors.dart`,
@@ -72,7 +72,7 @@ lib/
   features/
     home/ products/ categories/ about/ services/ contact/   (pages + widgets)
   shared/
-    layouts/                       # SiteShell (nav + drawer + FAB), PageScroll
+    layouts/                       # SiteShell (header + menu + FAB), PageScroll
     widgets/                       # nav bar, footer, banner, breadcrumbs, CTA, 404
 web/                               # index.html (splash), manifest, icons, rewrite files
 test/core_logic_test.dart          # WhatsApp, filtering, data and validator tests

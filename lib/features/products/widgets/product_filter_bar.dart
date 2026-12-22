@@ -24,7 +24,7 @@ class ProductFilterBar extends StatefulWidget {
     this.categories,
     this.selectedCategoryId,
     this.onCategoryChanged,
-    this.searchHint = 'Search machines, e.g. excavator, generator…',
+    this.searchHint = 'Search machines, e.g. bar bender, mixer…',
   });
 
   final String query;

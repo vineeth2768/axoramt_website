@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../utils/responsive.dart';
 import 'app_colors.dart';
 
-/// Typography: Barlow Condensed for bold industrial headlines (close to the
-/// squared, extended letterforms of the logo) and Barlow for body copy.
+/// Typography: Inter throughout – heavy uppercase headlines, medium body copy.
 class AppText {
   AppText._();
 
   static TextStyle display({
     double size = 64,
-    Color color = AppColors.text,
+    Color color = AppColors.steel,
     FontWeight weight = FontWeight.w700,
-    double height = 0.95,
-    double letterSpacing = 0.5,
+    double height = 1.1,
+    double letterSpacing = 0,
   }) =>
-      GoogleFonts.barlowCondensed(
+      GoogleFonts.inter(
         fontSize: size,
         fontWeight: weight,
         color: color,
@@ -23,12 +23,12 @@ class AppText {
         letterSpacing: letterSpacing,
       );
 
-  static TextStyle eyebrow({Color color = AppColors.copper, double size = 14}) =>
-      GoogleFonts.barlowCondensed(
+  static TextStyle eyebrow({Color color = AppColors.copper, double size = 13}) =>
+      GoogleFonts.inter(
         fontSize: size,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w700,
         color: color,
-        letterSpacing: 2.4,
+        letterSpacing: 1.3,
       );
 
   static TextStyle body({
@@ -37,20 +37,29 @@ class AppText {
     FontWeight weight = FontWeight.w400,
     double height = 1.6,
   }) =>
-      GoogleFonts.barlow(
+      GoogleFonts.inter(
         fontSize: size,
         color: color,
         fontWeight: weight,
         height: height,
       );
 
+  /// Larger running text that introduces a page or section.
+  static TextStyle lead(BuildContext context, {Color color = AppColors.steel}) =>
+      body(
+        size: Responsive.isMobile(context) ? 16 : 18,
+        color: color,
+        weight: FontWeight.w500,
+        height: 1.8,
+      );
+
   static TextStyle label({
     double size = 15,
     Color color = AppColors.text,
     FontWeight weight = FontWeight.w600,
-    double letterSpacing = 1.2,
+    double letterSpacing = 0.4,
   }) =>
-      GoogleFonts.barlowCondensed(
+      GoogleFonts.inter(
         fontSize: size,
         color: color,
         fontWeight: weight,
@@ -77,21 +86,21 @@ class AppTheme {
       outline: AppColors.border,
     );
 
-    final baseText = GoogleFonts.barlowTextTheme().apply(
+    final baseText = GoogleFonts.interTextTheme().apply(
       bodyColor: AppColors.text,
       displayColor: AppColors.text,
     );
 
     final textTheme = baseText.copyWith(
-      displayLarge: AppText.display(size: 88),
-      displayMedium: AppText.display(size: 64),
-      displaySmall: AppText.display(size: 48),
-      headlineLarge: AppText.display(size: 40, height: 1.05),
-      headlineMedium: AppText.display(size: 32, height: 1.1),
-      headlineSmall: AppText.display(size: 26, height: 1.1),
-      titleLarge: AppText.label(size: 22, letterSpacing: 0.4),
-      titleMedium: AppText.label(size: 18, letterSpacing: 0.4),
-      titleSmall: AppText.label(size: 15, letterSpacing: 0.6),
+      displayLarge: AppText.display(size: 80),
+      displayMedium: AppText.display(size: 56),
+      displaySmall: AppText.display(size: 44),
+      headlineLarge: AppText.display(size: 36),
+      headlineMedium: AppText.display(size: 28),
+      headlineSmall: AppText.display(size: 24),
+      titleLarge: AppText.label(size: 20),
+      titleMedium: AppText.label(size: 17),
+      titleSmall: AppText.label(size: 15),
       bodyLarge: AppText.body(size: 18, color: AppColors.text),
       bodyMedium: AppText.body(size: 16),
       bodySmall: AppText.body(size: 14),
@@ -115,7 +124,7 @@ class AppTheme {
           elevation: 0,
           shape: shape,
           padding: padding,
-          textStyle: AppText.label(size: 15, letterSpacing: 1.6),
+          textStyle: AppText.label(size: 15, letterSpacing: 0.4),
         ).copyWith(
           backgroundColor: WidgetStateProperty.resolveWith(
             (states) => states.contains(WidgetState.hovered)
@@ -130,14 +139,14 @@ class AppTheme {
           shape: shape,
           padding: padding,
           side: const BorderSide(color: AppColors.steel, width: 1.5),
-          textStyle: AppText.label(size: 15, letterSpacing: 1.6),
+          textStyle: AppText.label(size: 15, letterSpacing: 0.4),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.copper,
           shape: shape,
-          textStyle: AppText.label(size: 15, letterSpacing: 1.4),
+          textStyle: AppText.label(size: 15, letterSpacing: 0.4),
         ),
       ),
       snackBarTheme: SnackBarThemeData(

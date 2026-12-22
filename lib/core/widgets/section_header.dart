@@ -4,71 +4,66 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../utils/responsive.dart';
 
-/// Eyebrow + bold uppercase title + optional intro, IMER-style.
+/// Oversized bold headline with optional small label, intro and action.
 class SectionHeader extends StatelessWidget {
   const SectionHeader({
     super.key,
-    required this.eyebrow,
+    this.eyebrow,
     required this.title,
     this.subtitle,
     this.onDark = false,
-    this.centered = false,
+    this.compact = false,
     this.trailing,
   });
 
-  final String eyebrow;
+  final String? eyebrow;
   final String title;
   final String? subtitle;
   final bool onDark;
-  final bool centered;
 
-  /// Optional action shown to the right on wide screens (e.g. "View all").
+  /// Smaller headline for use inside half-width columns.
+  final bool compact;
+
+  /// Optional action shown bottom-right on wide screens (e.g. "View all").
   final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
-    final titleSize =
-        Responsive.value<double>(context, mobile: 38, tablet: 50, desktop: 60);
-    final align = centered ? CrossAxisAlignment.center : CrossAxisAlignment.start;
-    final textAlign = centered ? TextAlign.center : TextAlign.start;
-
+    final size = Responsive.headline(context);
     final header = Column(
-      crossAxisAlignment: align,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(width: 28, height: 2, color: AppColors.copperBright),
-            const SizedBox(width: 12),
-            Flexible(
-              child: Text(
-                eyebrow.toUpperCase(),
-                style: AppText.eyebrow(
-                  color: onDark ? AppColors.copperBright : AppColors.copper,
-                ),
+        if (eyebrow != null) ...[
+          Text(
+            eyebrow!.toUpperCase(),
+            style: AppText.eyebrow(
+              color: onDark ? AppColors.white : AppColors.copper,
+            ),
+          ),
+          const SizedBox(height: 18),
+        ],
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 860),
+          child: Semantics(
+            header: true,
+            child: Text(
+              title.toUpperCase(),
+              style: AppText.display(
+                size: compact ? (size * 0.6).clamp(30.0, 46.0) : size,
+                color: onDark ? AppColors.white : AppColors.steel,
               ),
             ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        Text(
-          title.toUpperCase(),
-          textAlign: textAlign,
-          style: AppText.display(
-            size: titleSize,
-            color: onDark ? AppColors.white : AppColors.text,
           ),
         ),
         if (subtitle != null) ...[
-          const SizedBox(height: 18),
+          const SizedBox(height: 28),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 680),
             child: Text(
               subtitle!,
-              textAlign: textAlign,
-              style: AppText.body(
-                size: 17,
-                color: onDark ? AppColors.textOnDarkMuted : AppColors.textMuted,
+              style: AppText.lead(
+                context,
+                color: onDark ? AppColors.white : AppColors.steel,
               ),
             ),
           ),
@@ -76,13 +71,11 @@ class SectionHeader extends StatelessWidget {
       ],
     );
 
-    if (trailing == null || Responsive.isMobile(context)) {
+    if (trailing == null) return header;
+    if (Responsive.isMobile(context)) {
       return Column(
-        crossAxisAlignment: align,
-        children: [
-          header,
-          if (trailing != null) ...[const SizedBox(height: 20), trailing!],
-        ],
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [header, const SizedBox(height: 24), trailing!],
       );
     }
     return Row(

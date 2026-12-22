@@ -35,7 +35,7 @@ class MapPlaceholder extends StatelessWidget {
                   const SizedBox(height: 12),
                   Text(
                     AppConstants.brandShort,
-                    style: AppText.display(size: 30),
+                    style: AppText.display(size: 24),
                   ),
                   const SizedBox(height: 6),
                   Text(

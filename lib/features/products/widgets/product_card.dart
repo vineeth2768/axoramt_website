@@ -84,7 +84,7 @@ class ProductCard extends StatelessWidget {
                             left: 0,
                             top: 16,
                             child: Container(
-                              color: AppColors.steel,
+                              color: AppColors.copper,
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 12,
                                 vertical: 6,
@@ -92,9 +92,9 @@ class ProductCard extends StatelessWidget {
                               child: Text(
                                 categoryName.toUpperCase(),
                                 style: AppText.label(
-                                  size: 12,
+                                  size: 11,
                                   color: AppColors.white,
-                                  letterSpacing: 1.4,
+                                  letterSpacing: 0.4,
                                 ),
                               ),
                             ),
@@ -113,9 +113,9 @@ class ProductCard extends StatelessWidget {
                 children: [
                   Text(
                     product.name.toUpperCase(),
-                    maxLines: 2,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
-                    style: AppText.display(size: 23, height: 1.1),
+                    style: AppText.display(size: 18, height: 1.25),
                   ),
                   const SizedBox(height: 10),
                   Text(

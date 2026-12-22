@@ -290,7 +290,7 @@ class _SuccessPanel extends StatelessWidget {
           const SizedBox(height: 18),
           Text(
             'THANK YOU – ENQUIRY RECEIVED',
-            style: AppText.display(size: 32),
+            style: AppText.display(size: 26),
           ),
           const SizedBox(height: 12),
           Text(
