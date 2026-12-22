@@ -5,7 +5,7 @@ import '../constants/app_constants.dart';
 
 /// The single place that knows how WhatsApp enquiries are built and opened.
 ///
-/// Uses the universal https://wa.me/<number>?text=<message> link, which opens
+
 /// the WhatsApp app on phones and WhatsApp Web (or the desktop app) on
 /// computers. Widgets never build WhatsApp URLs themselves – they call this
 /// service (usually through `WhatsAppEnquiryButton`).

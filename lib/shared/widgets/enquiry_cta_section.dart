@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/routes/route_names.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/utils/image_urls.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/widgets/app_network_image.dart';
 import '../../core/widgets/content_container.dart';
@@ -33,8 +33,7 @@ class EnquiryCtaSection extends StatelessWidget {
       children: [
         const Positioned.fill(
           child: AppNetworkImage(
-            photoId: ImageUrls.enquiryBackground,
-            requestWidth: 2000,
+            photoId: AppConstants.enquiryBackgroundAsset,
           ),
         ),
         Positioned.fill(

@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import '../data/models/category.dart';
 import '../data/models/product.dart';
 import '../data/repositories/category_repository.dart';
-import 'load_status.dart';
 import 'product_provider.dart';
 
 /// Owns categories, the selected category and the Category page filters.

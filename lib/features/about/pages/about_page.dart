@@ -251,10 +251,10 @@ class _Gallery extends StatelessWidget {
   const _Gallery();
 
   static const _photos = [
-    '1535732759880-bbd5c7265e3f',
-    '1774931363306-5a896cd4dd02',
-    '1689942010216-dc412bb1e7a9',
-    '1764245546004-e6b743242a80',
+    'assets/images/gallery_1.jpg',
+    'assets/images/gallery_2.jpg',
+    'assets/images/gallery_3.jpg',
+    'assets/images/gallery_4.jpg',
   ];
 
   @override

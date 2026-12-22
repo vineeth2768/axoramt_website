@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/routes/route_names.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/utils/image_urls.dart';
+import '../../../core/constants/app_constants.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/app_network_image.dart';
 import '../../../core/widgets/content_container.dart';
@@ -24,8 +24,7 @@ class AboutPreviewSection extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           const AppNetworkImage(
-            photoId: ImageUrls.aboutTeam,
-            requestWidth: 1200,
+            photoId: AppConstants.aboutPreviewAsset,
             semanticLabel: 'Construction professional on site',
           ),
           Positioned(

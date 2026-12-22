@@ -122,11 +122,18 @@ All placeholder company data is marked **DEMO** in
 | Prices | Optional `price` on a product. `null` shows "Price on request". Prices use Indian digit grouping with the symbol from `AppConstants.currencySymbol` |
 
 ### Images
-Demo photos load from the Unsplash CDN (free licence), each matched to its
-machine type. To use your own photos:
-* host them anywhere (or put them in `assets/`), then
-* change `AppNetworkImage`/`ImageUrls` to read a full URL or asset path
-  instead of an Unsplash id.
+All photos are bundled in `assets/images/` (demo photos from Unsplash, free
+licence), so nothing depends on an outside image server. To use your own,
+replace a file under the same name. Page photo paths are listed in
+`lib/core/utils/image_urls.dart` and `lib/core/constants/app_constants.dart`.
+`AppNetworkImage` still accepts an Unsplash photo id too.
+
+### Home hero video
+The hero plays `assets/videos/hero.mp4` (`hero_mobile.mp4` on phones), muted and
+looping. `assets/images/hero_poster.jpg` shows until it starts. To use AXORA's
+own footage, replace those three files under the same names (H.264 MP4, no audio,
+ideally under 5 MB). Current clips: Mixkit 4010, 4125 and 2250 (Stock Video Free
+License, commercial use allowed).
 
 The footer says "Product images are illustrative". Remove that line once
 you're showing real product photos.

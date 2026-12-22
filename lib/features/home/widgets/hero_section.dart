@@ -5,11 +5,11 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/routes/route_names.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/utils/image_urls.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/app_network_image.dart';
 import '../../../core/widgets/content_container.dart';
 import '../../../data/demo_data/company_content.dart';
+import 'hero_video.dart';
 
 class HeroSection extends StatelessWidget {
   const HeroSection({super.key});
@@ -20,7 +20,7 @@ class HeroSection extends StatelessWidget {
     final isMobile = Responsive.isMobile(context);
     final height = (screen.height - 88).clamp(isMobile ? 600.0 : 620.0, 900.0);
     final headlineSize =
-        Responsive.value<double>(context, mobile: 58, tablet: 92, desktop: 124);
+        Responsive.value<double>(context, mobile: 44, tablet: 64, desktop: 80);
 
     return SizedBox(
       height: height,
@@ -29,11 +29,17 @@ class HeroSection extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           const AppNetworkImage(
-            photoId: ImageUrls.heroHome,
-            requestWidth: 2400,
-            alignment: Alignment(0.3, 0),
-            semanticLabel: 'Excavator working on a construction site',
+            photoId: AppConstants.heroPosterAsset,
+            semanticLabel: 'Tower cranes working on a construction site',
           ),
+          // The poster above stays visible until the video starts, and for
+          // visitors who ask their system for reduced motion.
+          if (!MediaQuery.disableAnimationsOf(context))
+            HeroVideo(
+              asset: isMobile
+                  ? AppConstants.heroVideoMobileAsset
+                  : AppConstants.heroVideoAsset,
+            ),
           // Professional overlay: dark on the text side, lighter on the image.
           DecoratedBox(
             decoration: BoxDecoration(

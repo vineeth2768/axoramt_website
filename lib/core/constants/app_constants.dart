@@ -37,4 +37,10 @@ class AppConstants {
   // Asset paths.
   static const String logoAsset = 'assets/images/logo.png';
   static const String logoMarkAsset = 'assets/images/logo_mark.png';
+  static const String heroVideoAsset = 'assets/videos/hero.mp4';
+  static const String heroVideoMobileAsset = 'assets/videos/hero_mobile.mp4';
+  static const String heroPosterAsset = 'assets/images/hero_poster.jpg';
+  static const String aboutPreviewAsset = 'assets/images/about_preview.jpg';
+  static const String enquiryBackgroundAsset =
+      'assets/images/enquiry_background.jpg';
 }
